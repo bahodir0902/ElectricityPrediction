@@ -1,0 +1,1029 @@
+C:\Users\vbaho\Documents\AI\ElectricityPrediction\.venv\Scripts\python.exe C:\Users\vbaho\Documents\AI\ElectricityPrediction\predictions\draft.py
+Starting Multi-Horizon Daily Usage Prediction Pipeline for Main Consumers...
+======================================================================
+Data is loaded.
+Features added.
+Train data shape: (4407265, 53) (Years: [np.int32(2022), np.int32(2023)])
+Validation data shape: (2047919, 53) (Years: [np.int32(2024)])
+After removing missing features:
+Train data shape: (4215750, 53)
+Validation data shape: (2047384, 53)
+Training models for all horizons...
+==================================================
+
+Training models for 1-day horizon...
+Training features shape: (4215750, 34)
+Training target shape: (4215750,)
+Training LightGBM for 1-day ahead...
+Training Linear Regression for 1-day ahead...
+
+Training models for 3-day horizon...
+Training features shape: (4215750, 34)
+Training target shape: (4215750,)
+Training LightGBM for 3-day ahead...
+Training Linear Regression for 3-day ahead...
+
+Training models for 7-day horizon...
+Training features shape: (4215750, 34)
+Training target shape: (4215750,)
+Training LightGBM for 7-day ahead...
+Training Linear Regression for 7-day ahead...
+
+Training models for 14-day horizon...
+Training features shape: (4215750, 34)
+Training target shape: (4215750,)
+Training LightGBM for 14-day ahead...
+Training Linear Regression for 14-day ahead...
+
+Training models for 30-day horizon...
+Training features shape: (4215750, 34)
+Training target shape: (4215750,)
+Training LightGBM for 30-day ahead...
+Training Linear Regression for 30-day ahead...
+
+All models trained successfully!
+
+Evaluating models for all horizons...
+============================================================
+
+--- Evaluating 1-day horizon ---
+Validation features shape: (2047384, 34)
+Validation target shape: (2047384,)
+
+Evaluating lightgbm for 1-day ahead...
+MAE:  1414.9608
+RMSE: 2473.8833
+MAPE: 42.18%
+sMAPE:23.53%
+MASE: 1.0950
+R²:   0.7566
+
+Evaluating linear_regression for 1-day ahead...
+MAE:  1611.2368
+RMSE: 2731.2315
+MAPE: 55.50%
+sMAPE:26.92%
+MASE: 1.2469
+R²:   0.7033
+
+--- Evaluating 3-day horizon ---
+Validation features shape: (2047384, 34)
+Validation target shape: (2047384,)
+
+Evaluating lightgbm for 3-day ahead...
+MAE:  1721.6920
+RMSE: 2992.8936
+MAPE: 61.12%
+sMAPE:27.56%
+MASE: 1.3372
+R²:   0.6435
+
+Evaluating linear_regression for 3-day ahead...
+MAE:  1838.3092
+RMSE: 3115.5870
+MAPE: 69.62%
+sMAPE:29.96%
+MASE: 1.4277
+R²:   0.6137
+
+--- Evaluating 7-day horizon ---
+Validation features shape: (2047384, 34)
+Validation target shape: (2047384,)
+
+Evaluating lightgbm for 7-day ahead...
+MAE:  2089.1157
+RMSE: 3571.3417
+MAPE: 83.70%
+sMAPE:32.24%
+MASE: 1.6211
+R²:   0.4969
+
+Evaluating linear_regression for 7-day ahead...
+MAE:  2106.0668
+RMSE: 3510.4187
+MAPE: 90.14%
+sMAPE:33.93%
+MASE: 1.6343
+R²:   0.5139
+
+--- Evaluating 14-day horizon ---
+Validation features shape: (2047384, 34)
+Validation target shape: (2047384,)
+
+Evaluating lightgbm for 14-day ahead...
+MAE:  2370.2891
+RMSE: 4005.2739
+MAPE: 108.80%
+sMAPE:36.02%
+MASE: 1.8454
+R²:   0.3905
+
+Evaluating linear_regression for 14-day ahead...
+MAE:  2434.0324
+RMSE: 3994.8872
+MAPE: 112.31%
+sMAPE:38.51%
+MASE: 1.8950
+R²:   0.3936
+
+--- Evaluating 30-day horizon ---
+Validation features shape: (2047384, 34)
+Validation target shape: (2047384,)
+
+Evaluating lightgbm for 30-day ahead...
+MAE:  2575.4290
+RMSE: 4272.6718
+MAPE: 150.40%
+sMAPE:39.84%
+MASE: 1.9996
+R²:   0.3341
+
+Evaluating linear_regression for 30-day ahead...
+MAE:  2935.5466
+RMSE: 4671.6362
+MAPE: 146.51%
+sMAPE:46.05%
+MASE: 2.2792
+R²:   0.2040
+
+================================================================================
+MULTI-HORIZON MODEL PERFORMANCE SUMMARY
+================================================================================
+
+1-DAY AHEAD PREDICTIONS:
+----------------------------------------
+                         MAE       RMSE     MAPE    sMAPE    MASE      R²
+lightgbm           1414.9608  2473.8833  42.1803  23.5307  1.0950  0.7566
+linear_regression  1611.2368  2731.2315  55.4988  26.9179  1.2469  0.7033
+
+Best Models for 1-day horizon:
+  Lowest MAE: lightgbm (1414.9608)
+  Lowest RMSE: lightgbm (2473.8833)
+  Lowest MAPE: lightgbm (42.18%)
+  Highest R²: lightgbm (0.7566)
+
+3-DAY AHEAD PREDICTIONS:
+----------------------------------------
+                         MAE       RMSE     MAPE    sMAPE    MASE      R²
+lightgbm           1721.6920  2992.8936  61.1208  27.5640  1.3372  0.6435
+linear_regression  1838.3092  3115.5870  69.6242  29.9584  1.4277  0.6137
+
+Best Models for 3-day horizon:
+  Lowest MAE: lightgbm (1721.6920)
+  Lowest RMSE: lightgbm (2992.8936)
+  Lowest MAPE: lightgbm (61.12%)
+  Highest R²: lightgbm (0.6435)
+
+7-DAY AHEAD PREDICTIONS:
+----------------------------------------
+                         MAE       RMSE     MAPE    sMAPE    MASE      R²
+lightgbm           2089.1157  3571.3417  83.7026  32.2422  1.6211  0.4969
+linear_regression  2106.0668  3510.4187  90.1379  33.9342  1.6343  0.5139
+
+Best Models for 7-day horizon:
+  Lowest MAE: lightgbm (2089.1157)
+  Lowest RMSE: linear_regression (3510.4187)
+  Lowest MAPE: lightgbm (83.70%)
+  Highest R²: linear_regression (0.5139)
+
+14-DAY AHEAD PREDICTIONS:
+----------------------------------------
+                         MAE       RMSE      MAPE    sMAPE    MASE      R²
+lightgbm           2370.2891  4005.2739  108.8031  36.0189  1.8454  0.3905
+linear_regression  2434.0324  3994.8872  112.3077  38.5115  1.8950  0.3936
+
+Best Models for 14-day horizon:
+  Lowest MAE: lightgbm (2370.2891)
+  Lowest RMSE: linear_regression (3994.8872)
+  Lowest MAPE: lightgbm (108.80%)
+  Highest R²: linear_regression (0.3936)
+
+30-DAY AHEAD PREDICTIONS:
+----------------------------------------
+                         MAE       RMSE      MAPE    sMAPE    MASE      R²
+lightgbm           2575.4290  4272.6718  150.3969  39.8435  1.9996  0.3341
+linear_regression  2935.5466  4671.6362  146.5071  46.0464  2.2792  0.2040
+
+Best Models for 30-day horizon:
+  Lowest MAE: lightgbm (2575.4290)
+  Lowest RMSE: lightgbm (4272.6718)
+  Lowest MAPE: linear_regression (146.51%)
+  Highest R²: lightgbm (0.3341)
+
+FEATURE IMPORTANCE BY HORIZON (Top 10)
+============================================================
+
+1-day horizon - Top 10 Important Features:
+                         feature  importance
+12                         lag_1        4813
+20  temp_consumption_interaction        4317
+13                         lag_3        3620
+14                         lag_7        3107
+32                  roll_std_30d        2985
+33           z_score_consumption        2920
+15                        lag_14        2769
+16                        lag_30        2719
+31                 roll_mean_30d        2552
+29                  consumer_enc        2220
+
+3-day horizon - Top 10 Important Features:
+                         feature  importance
+12                         lag_1        4256
+13                         lag_3        3606
+32                  roll_std_30d        3184
+14                         lag_7        3146
+20  temp_consumption_interaction        3071
+15                        lag_14        2918
+16                        lag_30        2885
+31                 roll_mean_30d        2768
+29                  consumer_enc        2737
+33           z_score_consumption        2689
+
+7-day horizon - Top 10 Important Features:
+                  feature  importance
+12                  lag_1        4109
+29           consumer_enc        3444
+13                  lag_3        3294
+32           roll_std_30d        3277
+14                  lag_7        3222
+16                 lag_30        3119
+15                 lag_14        3019
+31          roll_mean_30d        2843
+26  temp_rolling_mean_14d        2619
+33    z_score_consumption        2571
+
+14-day horizon - Top 10 Important Features:
+                  feature  importance
+29           consumer_enc        4042
+12                  lag_1        3798
+32           roll_std_30d        3714
+16                 lag_30        3246
+14                  lag_7        3175
+13                  lag_3        3122
+26  temp_rolling_mean_14d        3070
+31          roll_mean_30d        3066
+15                 lag_14        2975
+4            day_of_month        2912
+
+30-day horizon - Top 10 Important Features:
+                  feature  importance
+29           consumer_enc        5226
+32           roll_std_30d        3893
+31          roll_mean_30d        3430
+12                  lag_1        3409
+26  temp_rolling_mean_14d        3169
+13                  lag_3        3022
+14                  lag_7        3017
+16                 lag_30        2992
+15                 lag_14        2977
+25   temp_rolling_mean_7d        2488
+
+Multi-horizon pipeline completed successfully!
+
+Process finished with exit code 0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+C:\Users\vbaho\Documents\AI\ElectricityPrediction\.venv\Scripts\python.exe C:\Users\vbaho\Documents\AI\ElectricityPrediction\predictions\draft.py
+Starting Multi-Horizon Daily Usage Prediction Pipeline...
+======================================================================
+Data is loaded.
+Features added.
+Train data shape: (1242426, 53) (Years: [np.int32(2022), np.int32(2023)])
+Validation data shape: (583770, 53) (Years: [np.int32(2024)])
+After removing missing features:
+Train data shape: (1180097, 53)
+Validation data shape: (582891, 53)
+Training models for all horizons...
+==================================================
+
+Training models for 1-day horizon...
+Training features shape: (1180097, 34)
+Training target shape: (1180097,)
+Training LightGBM for 1-day ahead...
+Training Linear Regression for 1-day ahead...
+
+Training models for 3-day horizon...
+Training features shape: (1180097, 34)
+Training target shape: (1180097,)
+Training LightGBM for 3-day ahead...
+Training Linear Regression for 3-day ahead...
+
+Training models for 7-day horizon...
+Training features shape: (1180097, 34)
+Training target shape: (1180097,)
+Training LightGBM for 7-day ahead...
+Training Linear Regression for 7-day ahead...
+
+Training models for 14-day horizon...
+Training features shape: (1180097, 34)
+Training target shape: (1180097,)
+Training LightGBM for 14-day ahead...
+Training Linear Regression for 14-day ahead...
+
+Training models for 30-day horizon...
+Training features shape: (1180097, 34)
+Training target shape: (1180097,)
+Training LightGBM for 30-day ahead...
+Training Linear Regression for 30-day ahead...
+
+All models trained successfully!
+
+Evaluating models for all horizons...
+============================================================
+
+--- Evaluating 1-day horizon ---
+Validation features shape: (582891, 34)
+Validation target shape: (582891,)
+
+Evaluating lightgbm for 1-day ahead...
+MAE:  594.0162
+RMSE: 1150.3399
+MAPE: 65.53%
+sMAPE:26.59%
+MASE: 1.0174
+R²:   0.6391
+
+Evaluating linear_regression for 1-day ahead...
+MAE:  646.4913
+RMSE: 1239.4820
+MAPE: 66.32%
+sMAPE:28.64%
+MASE: 1.1072
+R²:   0.5810
+
+--- Evaluating 3-day horizon ---
+Validation features shape: (582891, 34)
+Validation target shape: (582891,)
+
+Evaluating lightgbm for 3-day ahead...
+MAE:  683.4279
+RMSE: 1351.5003
+MAPE: 84.75%
+sMAPE:29.52%
+MASE: 1.1748
+R²:   0.5025
+
+Evaluating linear_regression for 3-day ahead...
+MAE:  712.8044
+RMSE: 1385.1137
+MAPE: 85.48%
+sMAPE:31.17%
+MASE: 1.2252
+R²:   0.4775
+
+--- Evaluating 7-day horizon ---
+Validation features shape: (582891, 34)
+Validation target shape: (582891,)
+
+Evaluating lightgbm for 7-day ahead...
+MAE:  796.2272
+RMSE: 1566.0610
+MAPE: 112.03%
+sMAPE:33.09%
+MASE: 1.3685
+R²:   0.3413
+
+Evaluating linear_regression for 7-day ahead...
+MAE:  798.9154
+RMSE: 1535.3433
+MAPE: 112.45%
+sMAPE:34.64%
+MASE: 1.3731
+R²:   0.3669
+
+--- Evaluating 14-day horizon ---
+Validation features shape: (582891, 34)
+Validation target shape: (582891,)
+
+Evaluating lightgbm for 14-day ahead...
+MAE:  908.1131
+RMSE: 1754.6420
+MAPE: 163.52%
+sMAPE:36.92%
+MASE: 1.5670
+R²:   0.2256
+
+Evaluating linear_regression for 14-day ahead...
+MAE:  910.5390
+RMSE: 1733.5734
+MAPE: 147.61%
+sMAPE:38.70%
+MASE: 1.5712
+R²:   0.2441
+
+--- Evaluating 30-day horizon ---
+Validation features shape: (582891, 34)
+Validation target shape: (582891,)
+
+Evaluating lightgbm for 30-day ahead...
+MAE:  985.6219
+RMSE: 1934.9717
+MAPE: 246.25%
+sMAPE:39.80%
+MASE: 1.7046
+R²:   0.1468
+
+Evaluating linear_regression for 30-day ahead...
+MAE:  1058.1650
+RMSE: 1963.5426
+MAPE: 216.77%
+sMAPE:43.90%
+MASE: 1.8300
+R²:   0.1214
+
+================================================================================
+MULTI-HORIZON MODEL PERFORMANCE SUMMARY
+================================================================================
+
+1-DAY AHEAD PREDICTIONS:
+----------------------------------------
+                        MAE       RMSE     MAPE    sMAPE    MASE      R²
+lightgbm           594.0162  1150.3399  65.5279  26.5919  1.0174  0.6391
+linear_regression  646.4913  1239.4820  66.3179  28.6372  1.1072  0.5810
+
+Best Models for 1-day horizon:
+  Lowest MAE: lightgbm (594.0162)
+  Lowest RMSE: lightgbm (1150.3399)
+  Lowest MAPE: lightgbm (65.53%)
+  Highest R²: lightgbm (0.6391)
+
+3-DAY AHEAD PREDICTIONS:
+----------------------------------------
+                        MAE       RMSE     MAPE    sMAPE    MASE      R²
+lightgbm           683.4279  1351.5003  84.7513  29.5175  1.1748  0.5025
+linear_regression  712.8044  1385.1137  85.4829  31.1688  1.2252  0.4775
+
+Best Models for 3-day horizon:
+  Lowest MAE: lightgbm (683.4279)
+  Lowest RMSE: lightgbm (1351.5003)
+  Lowest MAPE: lightgbm (84.75%)
+  Highest R²: lightgbm (0.5025)
+
+7-DAY AHEAD PREDICTIONS:
+----------------------------------------
+                        MAE       RMSE      MAPE    sMAPE    MASE      R²
+lightgbm           796.2272  1566.0610  112.0314  33.0908  1.3685  0.3413
+linear_regression  798.9154  1535.3433  112.4504  34.6351  1.3731  0.3669
+
+Best Models for 7-day horizon:
+  Lowest MAE: lightgbm (796.2272)
+  Lowest RMSE: linear_regression (1535.3433)
+  Lowest MAPE: lightgbm (112.03%)
+  Highest R²: linear_regression (0.3669)
+
+14-DAY AHEAD PREDICTIONS:
+----------------------------------------
+                        MAE       RMSE      MAPE    sMAPE    MASE      R²
+lightgbm           908.1131  1754.6420  163.5190  36.9243  1.5670  0.2256
+linear_regression  910.5390  1733.5734  147.6146  38.6960  1.5712  0.2441
+
+Best Models for 14-day horizon:
+  Lowest MAE: lightgbm (908.1131)
+  Lowest RMSE: linear_regression (1733.5734)
+  Lowest MAPE: linear_regression (147.61%)
+  Highest R²: linear_regression (0.2441)
+
+30-DAY AHEAD PREDICTIONS:
+----------------------------------------
+                         MAE       RMSE      MAPE    sMAPE    MASE      R²
+lightgbm            985.6219  1934.9717  246.2486  39.8044  1.7046  0.1468
+linear_regression  1058.1650  1963.5426  216.7712  43.9043  1.8300  0.1214
+
+Best Models for 30-day horizon:
+  Lowest MAE: lightgbm (985.6219)
+  Lowest RMSE: lightgbm (1934.9717)
+  Lowest MAPE: linear_regression (216.77%)
+  Highest R²: lightgbm (0.1468)
+
+FEATURE IMPORTANCE BY HORIZON (Top 10)
+============================================================
+
+1-day horizon - Top 10 Important Features:
+                         feature  importance
+26                         lag_1        3828
+27                         lag_3        3370
+31                 roll_mean_30d        3293
+15  temp_consumption_interaction        3082
+33           z_score_consumption        2979
+24                  consumer_enc        2877
+28                         lag_7        2794
+32                  roll_std_30d        2510
+29                        lag_14        2413
+30                        lag_30        2274
+
+3-day horizon - Top 10 Important Features:
+                         feature  importance
+26                         lag_1        3876
+24                  consumer_enc        3634
+31                 roll_mean_30d        3613
+27                         lag_3        3403
+33           z_score_consumption        2960
+32                  roll_std_30d        2956
+28                         lag_7        2948
+29                        lag_14        2477
+15  temp_consumption_interaction        2366
+30                        lag_30        2359
+
+7-day horizon - Top 10 Important Features:
+                  feature  importance
+24           consumer_enc        4221
+31          roll_mean_30d        3661
+26                  lag_1        3491
+32           roll_std_30d        3174
+27                  lag_3        2912
+28                  lag_7        2732
+29                 lag_14        2690
+33    z_score_consumption        2601
+30                 lag_30        2386
+21  temp_rolling_mean_14d        2347
+
+14-day horizon - Top 10 Important Features:
+                  feature  importance
+24           consumer_enc        4997
+31          roll_mean_30d        3991
+32           roll_std_30d        3793
+26                  lag_1        3116
+28                  lag_7        2846
+27                  lag_3        2789
+21  temp_rolling_mean_14d        2688
+29                 lag_14        2591
+33    z_score_consumption        2516
+30                 lag_30        2485
+
+30-day horizon - Top 10 Important Features:
+                  feature  importance
+24           consumer_enc        6279
+31          roll_mean_30d        4403
+32           roll_std_30d        4086
+21  temp_rolling_mean_14d        2865
+26                  lag_1        2798
+28                  lag_7        2584
+27                  lag_3        2535
+29                 lag_14        2292
+33    z_score_consumption        2276
+2                   month        2210
+
+Multi-horizon pipeline completed successfully!
+
+Process finished with exit code 0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+HIGH CONSUMERS
+C:\Users\vbaho\Documents\AI\ElectricityPrediction\.venv\Scripts\python.exe C:\Users\vbaho\Documents\AI\ElectricityPrediction\predictions\draft.py
+Starting Multi-Horizon Daily Usage Prediction Pipeline...
+======================================================================
+Data is loaded.
+Features added.
+Train data shape: (1494094, 53) (Years: [np.int32(2022), np.int32(2023)])
+Validation data shape: (697914, 53) (Years: [np.int32(2024)])
+After removing missing features:
+Train data shape: (1430386, 53)
+Validation data shape: (697771, 53)
+Training models for all horizons...
+==================================================
+
+Training models for 1-day horizon...
+Training features shape: (1430386, 34)
+Training target shape: (1430386,)
+Training LightGBM for 1-day ahead...
+Training Linear Regression for 1-day ahead...
+
+Training models for 3-day horizon...
+Training features shape: (1430386, 34)
+Training target shape: (1430386,)
+Training LightGBM for 3-day ahead...
+Training Linear Regression for 3-day ahead...
+
+Training models for 7-day horizon...
+Training features shape: (1430386, 34)
+Training target shape: (1430386,)
+Training LightGBM for 7-day ahead...
+Training Linear Regression for 7-day ahead...
+
+Training models for 14-day horizon...
+Training features shape: (1430386, 34)
+Training target shape: (1430386,)
+Training LightGBM for 14-day ahead...
+Training Linear Regression for 14-day ahead...
+
+Training models for 30-day horizon...
+Training features shape: (1430386, 34)
+Training target shape: (1430386,)
+Training LightGBM for 30-day ahead...
+Training Linear Regression for 30-day ahead...
+
+All models trained successfully!
+
+Evaluating models for all horizons...
+============================================================
+
+--- Evaluating 1-day horizon ---
+Validation features shape: (697771, 34)
+Validation target shape: (697771,)
+
+Evaluating lightgbm for 1-day ahead...
+MAE:  3376.6288
+RMSE: 5891.4371
+MAPE: 36.11%
+sMAPE:19.94%
+MASE: 1.1500
+R²:   0.8282
+
+Evaluating linear_regression for 1-day ahead...
+MAE:  3778.1334
+RMSE: 6538.8324
+MAPE: 40.45%
+sMAPE:22.07%
+MASE: 1.2867
+R²:   0.7884
+
+--- Evaluating 3-day horizon ---
+Validation features shape: (697771, 34)
+Validation target shape: (697771,)
+
+Evaluating lightgbm for 3-day ahead...
+MAE:  4083.9574
+RMSE: 6884.0544
+MAPE: 55.34%
+sMAPE:23.70%
+MASE: 1.3964
+R²:   0.7650
+
+Evaluating linear_regression for 3-day ahead...
+MAE:  4300.2961
+RMSE: 7235.6008
+MAPE: 53.71%
+sMAPE:25.06%
+MASE: 1.4704
+R²:   0.7404
+
+--- Evaluating 7-day horizon ---
+Validation features shape: (697771, 34)
+Validation target shape: (697771,)
+
+Evaluating lightgbm for 7-day ahead...
+MAE:  4845.9095
+RMSE: 7952.4136
+MAPE: 77.51%
+sMAPE:27.61%
+MASE: 1.6533
+R²:   0.6869
+
+Evaluating linear_regression for 7-day ahead...
+MAE:  4861.2802
+RMSE: 7968.3404
+MAPE: 69.66%
+sMAPE:28.33%
+MASE: 1.6586
+R²:   0.6857
+
+--- Evaluating 14-day horizon ---
+Validation features shape: (697771, 34)
+Validation target shape: (697771,)
+
+Evaluating lightgbm for 14-day ahead...
+MAE:  5509.2871
+RMSE: 8876.0759
+MAPE: 101.99%
+sMAPE:31.16%
+MASE: 1.8842
+R²:   0.6160
+
+Evaluating linear_regression for 14-day ahead...
+MAE:  5635.0485
+RMSE: 9004.7935
+MAPE: 92.15%
+sMAPE:32.64%
+MASE: 1.9272
+R²:   0.6048
+
+--- Evaluating 30-day horizon ---
+Validation features shape: (697771, 34)
+Validation target shape: (697771,)
+
+Evaluating lightgbm for 30-day ahead...
+MAE:  6244.8107
+RMSE: 9831.2445
+MAPE: 152.74%
+sMAPE:35.86%
+MASE: 2.1279
+R²:   0.5304
+
+Evaluating linear_regression for 30-day ahead...
+MAE:  6990.8750
+RMSE: 10724.5984
+MAPE: 146.82%
+sMAPE:39.68%
+MASE: 2.3821
+R²:   0.4412
+
+================================================================================
+MULTI-HORIZON MODEL PERFORMANCE SUMMARY
+================================================================================
+
+1-DAY AHEAD PREDICTIONS:
+----------------------------------------
+                         MAE       RMSE     MAPE    sMAPE    MASE      R²
+lightgbm           3376.6288  5891.4371  36.1061  19.9379  1.1500  0.8282
+linear_regression  3778.1334  6538.8324  40.4460  22.0680  1.2867  0.7884
+
+Best Models for 1-day horizon:
+  Lowest MAE: lightgbm (3376.6288)
+  Lowest RMSE: lightgbm (5891.4371)
+  Lowest MAPE: lightgbm (36.11%)
+  Highest R²: lightgbm (0.8282)
+
+3-DAY AHEAD PREDICTIONS:
+----------------------------------------
+                         MAE       RMSE     MAPE    sMAPE    MASE      R²
+lightgbm           4083.9574  6884.0544  55.3352  23.7035  1.3964  0.7650
+linear_regression  4300.2961  7235.6008  53.7094  25.0553  1.4704  0.7404
+
+Best Models for 3-day horizon:
+  Lowest MAE: lightgbm (4083.9574)
+  Lowest RMSE: lightgbm (6884.0544)
+  Lowest MAPE: linear_regression (53.71%)
+  Highest R²: lightgbm (0.7650)
+
+7-DAY AHEAD PREDICTIONS:
+----------------------------------------
+                         MAE       RMSE     MAPE    sMAPE    MASE      R²
+lightgbm           4845.9095  7952.4136  77.5132  27.6114  1.6533  0.6869
+linear_regression  4861.2802  7968.3404  69.6583  28.3329  1.6586  0.6857
+
+Best Models for 7-day horizon:
+  Lowest MAE: lightgbm (4845.9095)
+  Lowest RMSE: lightgbm (7952.4136)
+  Lowest MAPE: linear_regression (69.66%)
+  Highest R²: lightgbm (0.6869)
+
+14-DAY AHEAD PREDICTIONS:
+----------------------------------------
+                         MAE       RMSE      MAPE    sMAPE    MASE      R²
+lightgbm           5509.2871  8876.0759  101.9872  31.1646  1.8842  0.6160
+linear_regression  5635.0485  9004.7935   92.1462  32.6360  1.9272  0.6048
+
+Best Models for 14-day horizon:
+  Lowest MAE: lightgbm (5509.2871)
+  Lowest RMSE: lightgbm (8876.0759)
+  Lowest MAPE: linear_regression (92.15%)
+  Highest R²: lightgbm (0.6160)
+
+30-DAY AHEAD PREDICTIONS:
+----------------------------------------
+                         MAE        RMSE      MAPE    sMAPE    MASE      R²
+lightgbm           6244.8107   9831.2445  152.7432  35.8588  2.1279  0.5304
+linear_regression  6990.8750  10724.5984  146.8156  39.6847  2.3821  0.4412
+
+Best Models for 30-day horizon:
+  Lowest MAE: lightgbm (6244.8107)
+  Lowest RMSE: lightgbm (9831.2445)
+  Lowest MAPE: linear_regression (146.82%)
+  Highest R²: lightgbm (0.5304)
+
+FEATURE IMPORTANCE BY HORIZON (Top 10)
+============================================================
+
+1-day horizon - Top 10 Important Features:
+                         feature  importance
+26                         lag_1        4496
+27                         lag_3        3796
+15  temp_consumption_interaction        3609
+28                         lag_7        3448
+30                        lag_30        3145
+29                        lag_14        3048
+33           z_score_consumption        2880
+32                  roll_std_30d        2652
+24                  consumer_enc        2328
+21         temp_rolling_mean_14d        1960
+
+3-day horizon - Top 10 Important Features:
+                         feature  importance
+26                         lag_1        4129
+27                         lag_3        3579
+28                         lag_7        3440
+30                        lag_30        3319
+29                        lag_14        3300
+32                  roll_std_30d        3090
+33           z_score_consumption        2931
+24                  consumer_enc        2918
+15  temp_consumption_interaction        2621
+21         temp_rolling_mean_14d        2200
+
+7-day horizon - Top 10 Important Features:
+                  feature  importance
+26                  lag_1        3837
+30                 lag_30        3730
+24           consumer_enc        3700
+28                  lag_7        3501
+27                  lag_3        3471
+29                 lag_14        3319
+32           roll_std_30d        3214
+33    z_score_consumption        2713
+21  temp_rolling_mean_14d        2551
+4            day_of_month        2439
+
+14-day horizon - Top 10 Important Features:
+                  feature  importance
+24           consumer_enc        4455
+30                 lag_30        3735
+26                  lag_1        3710
+28                  lag_7        3428
+32           roll_std_30d        3415
+29                 lag_14        3288
+27                  lag_3        3226
+21  temp_rolling_mean_14d        2967
+33    z_score_consumption        2660
+31          roll_mean_30d        2407
+
+30-day horizon - Top 10 Important Features:
+                  feature  importance
+24           consumer_enc        5611
+30                 lag_30        3632
+32           roll_std_30d        3595
+26                  lag_1        3526
+28                  lag_7        3275
+27                  lag_3        3200
+29                 lag_14        3132
+21  temp_rolling_mean_14d        2876
+31          roll_mean_30d        2873
+33    z_score_consumption        2443
+
+Multi-horizon pipeline completed successfully!
+
+Process finished with exit code 0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Training data: 728 records (2022-01-03 00:00:00 to 2023-12-31 00:00:00)
+Validation data: 366 records (2024-01-01 00:00:00 to 2024-12-31 00:00:00)
+
+Creating features...
+Using 30 features: ['avg_temp', 'cons_roll_mean_3d', 'cons_roll_mean_7d', 'cons_roll_mean_30d', 'cons_roll_std_7d', 'cons_roll_std_30d', 'cons_lag_1d', 'cons_lag_3d', 'cons_lag_7d', 'cons_lag_30d', 'temp_lag_1d', 'temp_lag_3d', 'temp_lag_7d', 'temp_lag_14d', 'temp_lag_30d', 'temp_roll_mean_3d', 'temp_roll_mean_7d', 'temp_roll_mean_30d', 'temp_roll_std_7d', 'temp_roll_std_30d', 'target_temp_1d', 'target_temp_3d', 'target_temp_7d', 'target_temp_14d', 'target_temp_30d', 'year', 'month', 'day_of_year', 'day_of_week', 'is_weekend'].
+
+============================================================
+Training models for 1-day forecast horizon
+============================================================
+Training samples: 668, Validation samples: 306
+Optimizing LightGBM hyperparameters for 1-day forecast...
+Best parameters for 1-day forecast: {'num_leaves': 78, 'learning_rate': 0.24133457112429763, 'feature_fraction': 0.9630653086699033, 'bagging_fraction': 0.9765242552384459, 'bagging_freq': 4, 'min_child_samples': 5, 'reg_alpha': 0.531873068013198, 'reg_lambda': 0.20527789147137976}
+
+Metrics for 1-day forecast:
+--------------------------------------------------
+                       LightGBM         Linear Regression
+MSE    5,224,927,229,278,233.00  4,185,429,674,777,598.50
+RMSE              72,283,658.11             64,694,896.82
+R²                         0.52                      0.62
+MAE               37,587,395.76             35,268,490.67
+MAPE                      25.47                     27.64
+sMAPE                     24.90                     24.10
+MASE                       1.52                      1.43
+
+============================================================
+Training models for 3-day forecast horizon
+============================================================
+Training samples: 668, Validation samples: 306
+Optimizing LightGBM hyperparameters for 3-day forecast...
+Best parameters for 3-day forecast: {'num_leaves': 97, 'learning_rate': 0.16367407446480023, 'feature_fraction': 0.7176656678139802, 'bagging_fraction': 0.8827866861592335, 'bagging_freq': 8, 'min_child_samples': 73, 'reg_alpha': 0.5389098933587574, 'reg_lambda': 0.09508873219703023}
+
+Metrics for 3-day forecast:
+--------------------------------------------------
+                       LightGBM         Linear Regression
+MSE    8,459,135,597,136,638.00  8,626,575,010,960,791.00
+RMSE              91,973,559.23             92,879,357.29
+R²                         0.23                      0.21
+MAE               43,313,896.63             57,011,476.97
+MAPE                      30.56                     44.96
+sMAPE                     28.68                     38.62
+MASE                       1.78                      2.34
+
+============================================================
+Training models for 7-day forecast horizon
+============================================================
+Training samples: 668, Validation samples: 306
+Optimizing LightGBM hyperparameters for 7-day forecast...
+Best parameters for 7-day forecast: {'num_leaves': 20, 'learning_rate': 0.2999381666490682, 'feature_fraction': 0.6697111637621507, 'bagging_fraction': 0.9844528842743905, 'bagging_freq': 7, 'min_child_samples': 8, 'reg_alpha': 0.3538845431750728, 'reg_lambda': 0.24311151081930416}
+
+Metrics for 7-day forecast:
+--------------------------------------------------
+                       LightGBM          Linear Regression
+MSE    8,733,859,331,598,296.00  15,688,438,664,633,950.00
+RMSE              93,455,119.34             125,253,497.61
+R²                         0.20                      -0.44
+MAE               42,365,175.55              77,378,601.55
+MAPE                      28.33                      64.64
+sMAPE                     28.39                      53.53
+MASE                       1.76                       3.22
+
+============================================================
+Training models for 14-day forecast horizon
+============================================================
+Training samples: 668, Validation samples: 306
+Optimizing LightGBM hyperparameters for 14-day forecast...
+Best parameters for 14-day forecast: {'num_leaves': 100, 'learning_rate': 0.1822324636163226, 'feature_fraction': 0.9103097920038623, 'bagging_fraction': 0.6362810921724892, 'bagging_freq': 10, 'min_child_samples': 5, 'reg_alpha': 0.030276704840889887, 'reg_lambda': 0.6586479524333508}
+
+Metrics for 14-day forecast:
+--------------------------------------------------
+                       LightGBM          Linear Regression
+MSE    9,476,819,425,268,360.00  21,483,008,463,751,404.00
+RMSE              97,348,956.98             146,570,830.88
+R²                         0.13                      -0.97
+MAE               43,501,682.09              93,918,075.95
+MAPE                      28.17                      86.40
+sMAPE                     28.57                      66.15
+MASE                       1.84                       3.97
+
+============================================================
+Training models for 30-day forecast horizon
+============================================================
+Training samples: 668, Validation samples: 306
+Optimizing LightGBM hyperparameters for 30-day forecast...
+Best parameters for 30-day forecast: {'num_leaves': 48, 'learning_rate': 0.09666188867628134, 'feature_fraction': 0.9102632781209824, 'bagging_fraction': 0.8172238248397862, 'bagging_freq': 4, 'min_child_samples': 11, 'reg_alpha': 0.17078594862477278, 'reg_lambda': 0.1861619465601618}
+
+Metrics for 30-day forecast:
+--------------------------------------------------
+                       LightGBM          Linear Regression
+MSE    9,483,322,787,421,552.00  18,964,549,646,454,120.00
+RMSE              97,382,353.57             137,711,835.54
+R²                         0.13                      -0.74
+MAE               44,713,967.16              86,157,406.88
+MAPE                      30.22                      79.82
+sMAPE                     29.81                      64.30
+MASE                       1.98                       3.81
+
+================================================================================
+SUMMARY: Model Performance Comparison Across All Horizons
+================================================================================
+  Horizon       LGB_RMSE         LR_RMSE  ... LR_MAPE LGB_sMAPE LR_sMAPE
+0      1d  72,283,658.11   64,694,896.82  ...   27.64     24.90    24.10
+1      3d  91,973,559.23   92,879,357.29  ...   44.96     28.68    38.62
+2      7d  93,455,119.34  125,253,497.61  ...   64.64     28.39    53.53
+3     14d  97,348,956.98  146,570,830.88  ...   86.40     28.57    66.15
+4     30d  97,382,353.57  137,711,835.54  ...   79.82     29.81    64.30
+
+[5 rows x 9 columns]
+
+================================================================================
+Analysis Complete!
+================================================================================
